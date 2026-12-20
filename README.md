@@ -28,6 +28,8 @@ Run `pi update --extensions` to update the command. Run `npx skills add Mathuv/l
 
 Requirements: `git`, `gh`, Python 3.9 or later (standard library only), [`qmd`](https://github.com/tobi/qmd), and Obsidian 1.12.7 or later with its CLI turned on (optional).
 
+Optional: [`icm`](https://github.com/rtk-ai/icm), a memory for agents. The skill does not run it. An ICM memory can point to a wiki page, but an ingest never uses a memory as a source.
+
 ### Use
 
 ```text
