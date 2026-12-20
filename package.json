@@ -1,0 +1,8 @@
+{
+  "name": "llm-wiki",
+  "private": true,
+  "type": "module",
+  "pi": {
+    "extensions": ["./extensions"]
+  }
+}

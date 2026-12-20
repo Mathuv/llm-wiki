@@ -1,0 +1,7 @@
+.obsidian/*
+!.obsidian/app.json
+.DS_Store
+.trash/
+/tags
+/.tags.tmp-*
+/.codebase-index/
