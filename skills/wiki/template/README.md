@@ -13,7 +13,9 @@ An LLM wiki after Andrej Karpathy's "LLM Wiki" pattern. An agent (pi, Claude Cod
 
    ```bash
    npx skills add Mathuv/llm-wiki -g -a universal --skill wiki -y
+   mkdir -p ~/.claude/skills
    ln -s ~/.agents/skills/wiki ~/.claude/skills/wiki   # for Claude Code
+   pi install git:github.com/Mathuv/llm-wiki            # the /wiki command in pi
    ```
 
 4. Search, once for each wiki:
@@ -23,6 +25,8 @@ An LLM wiki after Andrej Karpathy's "LLM Wiki" pattern. An agent (pi, Claude Cod
    qmd --index llm-wiki context add qmd://<name> "<purpose of this wiki>"
    qmd --index llm-wiki update
    ```
+
+5. Web Clipper, once for each browser: in its settings, General, add the vault `<name>`. Then open Templates, click Import, and select `~/kb/<name>/web-clipper.json`. The template "Wiki <name>" saves each clip in `raw/clips/` of this wiki. Commit a new clip before you ingest it.
 
 ## Use
 

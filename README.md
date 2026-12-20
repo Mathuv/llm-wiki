@@ -7,6 +7,7 @@ The skill works in pi, Claude Code, and Codex. It has three operations: `ask`, `
 
 ```bash
 npx skills add Mathuv/llm-wiki -g -a universal --skill wiki -y
+mkdir -p ~/.claude/skills
 ln -s ~/.agents/skills/wiki ~/.claude/skills/wiki   # Claude Code reads only ~/.claude/skills
 ```
 
@@ -48,11 +49,12 @@ mkdir -p ~/kb
 cp -R ~/.agents/skills/wiki/template ~/kb/work
 cd ~/kb/work && git init -b main
 # Fill the placeholders <name>, <owner>, <repo>, and the "This wiki" section in AGENTS.md and README.md.
+# Replace <name> in web-clipper.json.
 git add -A && git commit -m "docs(wiki): Start the work wiki."
 gh repo create <you>/kb-work --private --source . --remote origin --push
 ```
 
-Then open `~/kb/work` in Obsidian with "Open folder as vault", and add the `qmd` collection as the wiki's `README.md` says.
+Then open `~/kb/work` in Obsidian with "Open folder as vault", and add the `qmd` collection and the Web Clipper template as the wiki's `README.md` says.
 
 ### Files
 
@@ -60,7 +62,7 @@ Then open `~/kb/work` in Obsidian with "Open folder as vault", and add the `qmd`
 - `scripts/copy_source.py`: copies a source into `raw/` under a name that cannot collide across clones, branches, and machines.
 - `scripts/build_index.py`: builds `index.md` from the page frontmatter.
 - `scripts/lint_wiki.py`: checks links, orphans, frontmatter, aliases, the index, the raw copies, and their origins. Exits 1 on a finding.
-- `template/`: the files of a new wiki.
+- `template/`: the files of a new wiki. `template/web-clipper.json` is the Obsidian Web Clipper template that saves clips in `raw/clips/`.
 - `extensions/wiki.ts`: the `/wiki` command for pi.
 - `package.json`: the pi package manifest.
 
